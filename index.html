@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hor-Maza - Construcción y Reformas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f8f8f8; /* Gris claro para fondo */
+            color: #333; /* Gris oscuro para texto */
+            line-height: 1.7;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 20px; 
+        }
+        header { 
+            background: linear-gradient(135deg, #ff0000, #cc0000); 
+            color: #ffffff; 
+            padding: 50px 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            position: relative;
+        }
+        header .logo { 
+            font-size: 3em; 
+            font-weight: 700; 
+            margin-bottom: 10px; 
+        }
+        header p { 
+            font-size: 1.3em; 
+            margin: 0; 
+            font-weight: 300; 
+        }
+        nav { 
+            background-color: #000000; 
+            padding: 15px 0; 
+            text-align: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        nav a { 
+            color: #ffffff; 
+            margin: 0 25px; 
+            text-decoration: none; 
+            font-weight: 500; 
+            transition: all 0.3s ease; 
+            padding: 10px 15px; 
+            border-radius: 5px; 
+        }
+        nav a:hover { 
+            background-color: #ff0000; 
+            color: #ffffff; 
+        }
+        section { 
+            padding: 60px 20px; 
+            margin: 40px 0; 
+            background-color: #ffffff; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+            border-left: 6px solid #ff0000; 
+        }
+        section h2 { 
+            color: #ff0000; 
+            font-weight: 700; 
+            text-align: center; 
+            margin-bottom: 30px; 
+            font-size: 2.2em; 
+        }
+        .hero { 
+            text-align: center; 
+            padding: 80px 20px; 
+            background: url('https://via.placeholder.com/1200x400/cccccc/000000?text=Imagen+de+Construccion') no-repeat center/cover; 
+            color: #ffffff; 
+            border-radius: 12px; 
+            margin-bottom: 40px; 
+        }
+        .hero h2 { 
+            font-size: 2.5em; 
+            margin-bottom: 20px; 
+        }
+        .hero p { 
+            font-size: 1.2em; 
+            max-width: 600px; 
+            margin: 0 auto; 
+        }
+        .about { 
+            display: flex; 
+            align-items: center; 
+            flex-wrap: wrap; 
+        }
+        .about img { 
+            flex: 1; 
+            max-width: 400px; 
+            border-radius: 10px; 
+            margin-right: 20px; 
+        }
+        .about .text { 
+            flex: 2; 
+        }
+        .services { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+        }
+        .service { 
+            padding: 25px; 
+            background-color: #f9f9f9; 
+            border-radius: 10px; 
+            text-align: center; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            border: 1px solid #e0e0e0; 
+        }
+        .service:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2); 
+        }
+        .service i { 
+            font-size: 3.5em; 
+            color: #ff0000; 
+            margin-bottom: 15px; 
+        }
+        .service h3 { 
+            color: #333; 
+            font-weight: 600; 
+        }
+        .testimonials { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: space-around; 
+        }
+        .testimonial { 
+            flex: 1 1 300px; 
+            margin: 10px; 
+            padding: 20px; 
+            background-color: #f9f9f9; 
+            border-radius: 10px; 
+            text-align: center; 
+            border-left: 4px solid #ff0000; 
+        }
+        .testimonial p { 
+            font-style: italic; 
+        }
+        .testimonial cite { 
+            font-weight: 700; 
+            color: #ff0000; 
+        }
+        .contact-form { 
+            max-width: 600px; 
+            margin: 0 auto; 
+        }
+        .contact-form input, .contact-form textarea { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 5px; 
+            font-family: 'Montserrat', sans-serif; 
+        }
+        .contact-form button { 
+            background-color: #ff0000; 
+            color: #ffffff; 
+            padding: 12px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: background-color 0.3s ease; 
+        }
+        .contact-form button:hover { 
+            background-color: #cc0000; 
+        }
+        footer { 
+            background-color: #000000; 
+            color: #ffffff; 
+            text-align: center; 
+            padding: 30px 20px; 
+            margin-top: 60px; 
+        }
+        footer .social { 
+            margin-bottom: 20px; 
+        }
+        footer .social a { 
+            color: #ffffff; 
+            margin: 0 15px; 
+            font-size: 1.5em; 
+            transition: color 0.3s ease; 
+        }
+        footer .social a:hover { 
+            color: #ff0000; 
+        }
+        @media (max-width: 768px) { 
+            header .logo { font-size: 2.5em; } 
+            nav a { margin: 0 10px; } 
+            .about { flex-direction: column; } 
+            .services { grid-template-columns: 1fr; } 
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Hor-Maza</div>
+            <p>Especialistas en construcción, reformas, hormigón impreso, electricidad y fontanería</p>
+        </div>
+    </header>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-nosotros">Sobre Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h2>Bienvenido a Hor-Maza</h2>
+            <p>Transformamos tus ideas en realidades sólidas. Con más de 10 años de experiencia, ofrecemos soluciones integrales en construcción y reformas, garantizando calidad, seguridad y puntualidad en cada proyecto.</p>
+        </div>
+    </section>
+    <section id="sobre-nosotros">
+        <div class="container">
+            <h2>Sobre Nosotros</h2>
+            <div class="about">
+                <img src="https://via.placeholder.com/400x300/cccccc/000000?text=Equipo+Hor-Maza" alt="Equipo de Hor-Maza trabajando">
+                <div class="text">
+                    <p>En Hor-Maza, nos apasiona construir y reformar espacios que inspiren. Nuestro equipo de profesionales certificados utiliza las mejores técnicas y materiales para asegurar resultados excepcionales. Desde pequeñas reparaciones hasta proyectos a gran escala, estamos comprometidos con la excelencia y la satisfacción del cliente.</p>
+                    <p>Valores clave: Integridad, innovación y compromiso con la comunidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="services">
+                <div class="service">
+                    <i class="fas fa-tools"></i>
+                    <h3>Obra</h3>
+                    <p>Construcción completa de edificaciones, desde cimientos hasta acabados finales, con énfasis en la durabilidad y el diseño.</p>
+                </div>
+                <div class="service">
+                    <i class="fas fa-hammer"></i>
+                    <h3>Reformas</h3>
+                    <p>Renovaciones integrales que modernizan y optimizan tus espacios, adaptándolos a tus necesidades actuales.</p>
+                </div>
+                <div class="service">
+                    <i class="fas fa-road"></i>
+                    <h3>Hormigón Impreso</h3>
+                    <p>Pavimentos decorativos resistentes al desgaste, ideales para patios, entradas y áreas comerciales.</p>
+                </div>
+                <div class="service">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Electricidad</h3>
+                    <p>Instalaciones eléctricas seguras, eficientes y certificadas, incluyendo renovaciones y ampliaciones.</p>
+                </div>
+                <div class="service">
+                    <i class="fas fa-tint"></i>
+                    <h3>Fontanería</h3>
+                    <p>Sistemas de plomería avanzados, libres de fugas y optimizados para el ahorro de agua y energía.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="testimonios">
+        <div class="container">
+            <h2>Testimonios de Clientes</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <p>"Hor-Maza transformó nuestra casa en un hogar moderno. Su equipo fue profesional y puntual. ¡Altamente recomendados!"</p>
+                    <cite>- María González</cite>
+                </div>
+                <div class="testimonial">
+                    <p>"Excelente trabajo en la instalación eléctrica. Todo quedó perfecto y a tiempo. Volveremos a contratarlos."</p>
+                    <cite>- Juan Pérez</cite>
+                </div>
+                <div class="testimonial">
+                    <p>"El hormigón impreso en nuestro jardín es impresionante. Duradero y estético. Servicio de primera."</p>
+                    <cite>- Ana López</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <p>¿Listo para empezar tu proyecto? Contáctanos y obtén una consulta gratuita.</p>
+            <div class="contact-form">
+                <form action="https://formspree.io/f/your-form-id" method="POST">
+                    <input type="text" name="name" placeholder="Tu Nombre" required>
+                    <input type="email" name="email" placeholder="Tu Email" required>
+                    <input type="tel" name="phone" placeholder="Tu Teléfono">
+                    <textarea name="message" rows="5" placeholder="Describe tu proyecto" required></textarea>
+                    <button type="submit">Enviar Mensaje</button>
+                </form>
+            </div>
+            <p><i class="fas fa-map-marker-alt"></i> Dirección: Calle Ejemplo 123, Ciudad, País</p>
+            <p><i class="fas fa-phone"></i> Teléfono: +34 123 456 789</p>
+            <p><i class="fas fa-envelope"></i> Email: info@hor-maza.com</p>
+            <p><i class="fas fa-clock"></i> Horario: Lunes a Viernes, 9:00 - 18:00</p>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p>&copy; 2023 Hor-Maza. Todos los derechos reservados. | Diseño web profesional para empresas líderes.</p>
+        </div>
+    </footer>
+</body>
+</html>
